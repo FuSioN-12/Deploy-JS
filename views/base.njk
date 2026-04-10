@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Todo App</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+	<link rel="stylesheet" href="/reset.css">
+	<link rel="stylesheet" href="/main.css">
+</head>
+<body>
+	<div class="wrapper" id="wrapper">
+		<div class="content">
+			<div class="content__heading">
+				{% block heading %}
+				{% endblock %}
+			</div>
+			{% block content %}
+			{% endblock %}
+		</div>
+	</div>
+	<script src="/main.js"></script>
+</body>
+</html>

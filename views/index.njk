@@ -1,0 +1,55 @@
+{% extends 'base.njk' %}
+
+{% block heading %}
+	Todo App
+{% endblock %}
+
+{% block content %}
+	{% if user %}
+		<div class="content__body">
+			<div style="margin-bottom: 1rem;">
+				<form action="/api/todos" method="POST" name="todo">
+					<div class="input">
+						<input type="text" class="input__control" id="input-content" name="content" placeholder="New Todo" required>
+					</div>
+				</form>
+			</div>
+			{% if todos | length > 0 %}
+				<div class="todos" id="todos">
+					{% for todo in todos %}
+						<div class="todos__item" id="todo-item-{{ todo._id }}" data-id="{{ todo._id }}" data-done="{{ todo.isDone }}">
+							<div class="todos__item__actions">
+								<a href="#todo-edit" >
+									<i class="fas fa-pen"></i>
+								</a>
+								<a href="#todo-delete">
+									<i class="fas fa-trash"></i>
+								</a>
+							</div>
+							<div class="todos__item__content">
+								<a href="#todo-done">
+									{{ todo.content }}
+								</a>
+							</div>
+						</div>
+					{% endfor %}
+				</div>
+			{% else %}
+				<div class="todos" id="todos">
+					<span class="meta" id="no-todos">No todos.</span>
+				</div>
+			{% endif %}
+		</div>
+	{% else %}
+		<div class="content__body content__body--centered">
+			<p style="margin-bottom: 0.5rem;">Please login to view your todo list.</p>
+			<a href="/login" class="button button--primary button--block">Login</a>
+		</div>
+	{% endif %}
+	{% if user %}
+		<div class="content__footer">
+			<div class="separator">Logged in as {{ user.username }}</div>
+			<a href="#logout" class="button button--secondary button--block">Logout</a>
+		</div>
+	{% endif %}
+{% endblock %}
